@@ -71,7 +71,7 @@ Back to the controlling object ExampleCallbackReceiver you can now instantiate t
 
 	public void start(){
 		
-		// Instantiate two processes
+		// Instantiate two processes (change string to null if you want to see a process fail with en exception)
 		ExampleCallbackProcess process1 = new ExampleCallbackProcess(this, "auf der mauer auf der lauer");
 		ExampleCallbackProcess process2 = new ExampleCallbackProcess(this, "sitzt ne kleine wanze");
 		
@@ -111,4 +111,4 @@ Back to the controlling object ExampleCallbackReceiver you can now instantiate t
 		process2Thread.start();
 	}
 
-If your controlling object already is the child of another class you can also just use the `parallelization.CallbackReceiver` interface and implement the methods yourself.
+These examples are also present in the source code within the package `parallelization`. If your controlling object already is the child of another class you can also just use the `parallelization.CallbackReceiver` interface and implement the methods yourself.
