@@ -37,3 +37,16 @@ Since there can be many output pipes attached, you will best use the `this.outpu
 ## Examples
 
 For further reference, do have a look at the basic modules present in modularization.*Module.java.
+
+## Using modules
+
+Modules are meant to be connected via Pipes and started in parallel, so that the processed data trickles from module to module. Details follow below.
+
+### Parallelization
+The Module interface extends the interface `parallelization.CallbackProcess` (see <https://github.com/spinfo/Strings/wiki/Parallelization>), but all necessary methods are already implemented within `modularization.ModuleImpl` so you can use modules that extend that class in conjunction with a callback receiver without any additional work.
+
+### Module trees
+To facilitate the whole module-pipe-anothermodule business, the class `modularization.ModuleTree` exists. It keeps track of an arbitrary number of modules that can be arranged in a tree-like structure, meaning one module has one input but as many outputs as needed that can connect to other modules inputs.
+
+Probably the best way to get an overview of how to handle module trees is to have a look at the class `modularization.ModuleTreeTest` -- it shows a basic of the `modularization.ModuleTree` class.
+
