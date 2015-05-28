@@ -12,4 +12,5 @@ Same as with commenting, verbosity is key in choosing a name for a variable or m
 ### Coding help & how-tos
 
 Modularization how-to: <https://github.com/spinfo/Strings/wiki/Modularization>
+
 Parallelization how-to: <https://github.com/spinfo/Strings/wiki/Parallelization>
