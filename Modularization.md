@@ -32,7 +32,7 @@ You can either use the read(...) methods `this.getInputCharPipe()` and `this.get
     inputFileList = gson.fromJson(this.getInputCharPipe().getInput(), new File[0].getClass());
 
 ### Write
-Since there can be many output pipes attached, you will best use the `this.outputToAllCharPipes(String data)` or `this.outputToAllBytePipes(byte[] data)` method. It will write your data to all outputs in a performant manner.
+Since there can be many output pipes attached, you will best use the `this.outputToAllCharPipes(String data)` or `this.outputToAllBytePipes(byte[] data)` method. It will write your data to all outputs in a performance-conscious manner.
 
 ## Examples
 
