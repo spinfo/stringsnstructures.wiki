@@ -2,13 +2,13 @@
 
 ##Basics
 
-The basic interface that all of the processing components should have in common should be modularization.Module. However, since most of the methods required by that interface are implemented within modularization.ModuleImpl, it is more convenient to just let your module extend that abstract class.
+The basic interface that all of the processing components should have in common should be `modularization.Module`. However, since most of the methods required by that interface are implemented within `modularization.ModuleImpl`, it is more convenient to just let your module extend that abstract class.
 
 If you choose this way, you will have minimal work and only have to override the following methods:
 `public boolean process()` --- the part where the actual processing takes place.
 `protected void applyProperties()` --- this is in fact only needed if your module has own properties that can be applied.
 
-Input and output of the modules are done through pipes that are capsuled into classes, namely modularization.BytePipe and CharPipe. The former hosts both a PipedInputStream and PipedOutputStream (connected to each other), the latter PipedReader and PipedWriter respectively.
+Input and output of the modules are done through pipes that are capsuled into classes, namely `modularization.BytePipe` and `CharPipe`. The former hosts both a `PipedInputStream` and `PipedOutputStream` (connected to each other), the latter `PipedReader` and `PipedWriter` respectively.
 
 Each module has one input pipe and as many output pipes as needed. However you will have to define which I/O your module supports within the constructor by adding the respective classes to the internal lists, e.g.
 
