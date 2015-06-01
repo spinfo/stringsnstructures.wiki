@@ -9,8 +9,10 @@ Please make sure that you provide inline comments for everything you code -- as 
 Same as with commenting, verbosity is key in choosing a name for a variable or method! If you feel that long names slow down your coding too much, just use short names and use your IDE's rename function to change them when you're done. `FileOutputStream fileOutputStream;` may feel a bit long and redundant when typing, but it helps a lot reading and understanding the code --- a few lines down a variable scantily named `fos` might not be recognized as easily and hamper the read.
 
 ### Navigating the code & understanding the workflow
+
+
 ### Coding help & how-tos
 
-Modularization how-to: <https://github.com/spinfo/Strings/wiki/Modularization>
+[[Modularization how-to|Modularization]]
 
-Parallelization how-to: <https://github.com/spinfo/Strings/wiki/Parallelization>
+[[Parallelization how-to|Parallelization]]
