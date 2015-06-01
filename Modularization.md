@@ -4,8 +4,8 @@
 
 The basic interface that all of the processing components should have in common should be `modularization.Module`. However, since most of the methods required by that interface are implemented within `modularization.ModuleImpl`, it is more convenient to just let your module extend that abstract class.
 
-If you choose this way, you will have minimal work and only have to override the following methods:
-`public boolean process()` --- the part where the actual processing takes place.
+If you choose this way, you will have minimal work and only have to override the following methods:\\
+`public boolean process()` --- the part where the actual processing takes place.\\
 `protected void applyProperties()` --- this is in fact only needed if your module has own properties that can be applied.
 
 Input and output of the modules are done through pipes that are capsuled into classes, namely `modularization.BytePipe` and `CharPipe`. The former hosts both a `PipedInputStream` and `PipedOutputStream` (connected to each other), the latter `PipedReader` and `PipedWriter` respectively.
@@ -43,7 +43,7 @@ For further reference, do have a look at `modularization.ExampleModule` and the 
 Modules are meant to be connected via Pipes and started in parallel, so that the processed data trickles from module to module. Details follow below.
 
 ### Parallelization
-The Module interface extends the interface `parallelization.CallbackProcess` (see <https://github.com/spinfo/Strings/wiki/Parallelization>), but all necessary methods are already implemented within `modularization.ModuleImpl` so you can use modules that extend that class in conjunction with a callback receiver without any additional work.
+The Module interface extends the interface `parallelization.CallbackProcess` (see [[Parallelization|Parallelization]]), but all necessary methods are already implemented within `modularization.ModuleImpl` so you can use modules that extend that class in conjunction with a callback receiver without any additional work.
 
 ### Module trees
 To facilitate the whole module-pipe-anothermodule business, the class `modularization.ModuleTree` exists. It keeps track of an arbitrary number of modules that can be arranged in a tree-like structure, meaning one module has one input but as many outputs as needed that can connect to other modules inputs.
