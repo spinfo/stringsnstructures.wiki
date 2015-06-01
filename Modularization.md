@@ -36,7 +36,7 @@ Since there can be many output pipes attached, you will best use the `this.outpu
 
 ## Examples
 
-For further reference, do have a look at the basic modules present in modularization.*Module.java.
+For further reference, do have a look at `modularization.ExampleModule` and the basic modules.
 
 ## Using modules
 
