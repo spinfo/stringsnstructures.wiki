@@ -48,5 +48,5 @@ The Module interface extends the interface `parallelization.CallbackProcess` (se
 ### Module trees
 To facilitate the whole module-pipe-anothermodule business, the class `modularization.ModuleTree` exists. It keeps track of an arbitrary number of modules that can be arranged in a tree-like structure, meaning one module has one input but as many outputs as needed that can connect to other modules inputs.
 
-Probably the best way to get an overview of how to handle module trees is to have a look at the class `modularization.ModuleTreeTest` -- it shows a basic of the `modularization.ModuleTree` class.
+Probably the best way to get an overview of how to handle module trees is to have a look at the class `modularization.ModuleTreeTest` -- it shows the basic usage of the `modularization.ModuleTree` class.
 
