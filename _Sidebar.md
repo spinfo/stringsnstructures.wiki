@@ -1,1 +1,12 @@
-Test
+- [[Home|Home]]
+- How-Tos
+  - [[Modularization|Modularization]]
+  - [[Parallelization|Parallelization]]
+- [[Understanding the Workflow|Workflow]]
+  - [[Preprocessing|Preprocessing]]
+  - [[KWIP|KWIP]]
+  - [[Suffix Tree|SuffixTree]]
+  - [[Clustering|Clustering]]
+- [[Workflow Example|Example]]
+- [[Data|Data]]
+  - [[ANC|ANC]]
