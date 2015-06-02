@@ -2,14 +2,14 @@
 
 ## Basics
 
-Parallelization is needed where performance is an issue and for good measure we should heavily rely on it for all our processing components. To facilitate the whole act of creating concurrent threads, keeping track of them and effective process communication, there now is a very simple framework within the package [parallelization](../../tree/master/src/parallelization) that you can use to easily gain the advantage of multithreading without great hassle.
+Parallelization is needed where performance is an issue and for good measure we should heavily rely on it for all our processing components. To facilitate the whole act of creating concurrent threads, keeping track of them and effective process communication, there now is a very simple framework within the package [parallelization](../tree/master/src/parallelization) that you can use to easily gain the advantage of multithreading without great hassle.
 
 The framework consists of two interfaces and two abstract classes:
 
-* [parallelization.CallbackProcess](../../blob/master/src/parallelization/CallbackProcess.java) : The interface for processes that communicate with a CallbackReceiver (see below) and otherwise run independently from the main thread.
-* [parallelization.CallbackReceiver](../../blob/master/src/parallelization/CallbackReceiver.java) : The interface for classes that manage running processes and receive their results and exceptions.
-* [parallelization.CallbackReceiverImpl](../../blob/master/src/parallelization/CallbackReceiverImpl.java) : Abstract class that implements the above interface. If you want the most convenient way to use this framework, just make your own class a child of this one.
-* [parallelization.Action](../../blob/master/src/parallelization/Action.java) : Abstract class that contains an action to conduct upon process callback.
+* [parallelization.CallbackProcess](../blob/master/src/parallelization/CallbackProcess.java) : The interface for processes that communicate with a CallbackReceiver (see below) and otherwise run independently from the main thread.
+* [parallelization.CallbackReceiver](../blob/master/src/parallelization/CallbackReceiver.java) : The interface for classes that manage running processes and receive their results and exceptions.
+* [parallelization.CallbackReceiverImpl](../blob/master/src/parallelization/CallbackReceiverImpl.java) : Abstract class that implements the above interface. If you want the most convenient way to use this framework, just make your own class a child of this one.
+* [parallelization.Action](../blob/master/src/parallelization/Action.java) : Abstract class that contains an action to conduct upon process callback.
 
 ## Example
 
