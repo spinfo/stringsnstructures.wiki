@@ -34,6 +34,8 @@ After that there is the process object that needs to implement `parallelization.
 		private Object inputData; // Input data, optional but needed most of the time
 		
 		public ExampleCallbackProcess(CallbackReceiver callbackReceiver, Object inputData) {
+			this.callbackReceiver = callbackReceiver;
+			this.inputData = inputData;
 		}
 		
 		@Override
