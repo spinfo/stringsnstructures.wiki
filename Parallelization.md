@@ -26,7 +26,7 @@ Let's say you have a controller object that wants to spawn a process object as i
 	  }
 	}
 
-After that there is the process object that needs to implement `parallelization.CallbackProcess`:
+After that there is the process object that needs to implement `parallelization.CallbackProcess` (which is itself a descendant of `java.lang.Runnable`):
 
 	public class ExampleCallbackProcess implements CallbackProcess {
 		
@@ -49,11 +49,11 @@ After that there is the process object that needs to implement `parallelization.
 				// Do whatever we need to
 				String result = this.inputData.toString().replaceAll("[aeiu]", "o");
 				// Return the result to our CallbackReceiver
-				this.callbackReceiver.receiveCallback(result, this);
+				this.callbackReceiver.receiveCallback(Thread.currentThread(), result);
 				
 			} catch (Exception e){
 				// If we catch an exception here, report it to the CallbackReceiver
-				this.callbackReceiver.receiveException(this, e);
+				this.callbackReceiver.receiveException(Thread.currentThread(), e);
 			}
 		}
 	
@@ -101,14 +101,16 @@ Back to the controlling object ExampleCallbackReceiver you can now instantiate t
 			}
 		};
 		
-		// Register processes and actions withing the controlling CallbackReceiver (this object)
-		this.registerSuccessCallback(process1, process1SuccessAction);
-		this.registerFailureCallback(process1, process1FailAction);
-		this.registerSuccessCallback(process2, process2SuccessAction);
+		// Package processes into threads
+		Thread process1Thread = new Thread(process1, "Process one");
+		Thread process2Thread = new Thread(process2, "Process two");
 		
-		// Lastly, package processes into threads, start them and lean back
-		Thread process1Thread = new Thread(process1);
-		Thread process2Thread = new Thread(process2);
+		// Register processes and actions within the controlling CallbackReceiver (this object)
+		this.registerSuccessCallback(process1Thread, process1SuccessAction);
+		this.registerFailureCallback(process1Thread, process1FailAction);
+		this.registerSuccessCallback(process2Thread, process2SuccessAction);
+		
+		// Lastly start the threads and lean back
 		process1Thread.start();
 		process2Thread.start();
 	}
