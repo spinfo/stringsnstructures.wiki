@@ -15,13 +15,19 @@ Each module has one input pipe and as many output pipes as needed. However you w
     this.getSupportedInputs().add(CharPipe.class);
     this.getSupportedOutputs().add(CharPipe.class);
 
-Also in your constructor, you can add a handy description of the properties your module accepts (but this is optional), e.g.
+Also in your constructor, you can add meta information about the module and its properties, e.g.
 
-    this.getPropertyDescriptions().put(PROPERTYKEY_ADDSTARTSYMBOL, "Set to 'true' if '"+STARTSYMBOL+"' should be added as start symbol to each sentence");
-    this.getPropertyDescriptions().put(PROPERTYKEY_ADDTERMINALSYMBOL, "Set to 'true' if '"+TERMINIERSYMBOL+"' should be added as start symbol to each sentence");
-    this.getPropertyDescriptions().put(PROPERTYKEY_CONVERTTOLOWERCASE,"If set to 'true' the output will be all lowercase");
-    this.getPropertyDescriptions().put(PROPERTYKEY_KEEPPUNCTUATION,"If set to 'true' punctuation will not be discarded");
-    this.getPropertyDescriptions().put(PROPERTYKEY_OUTPUTANNOTATEDJSON,"If set to 'true' the output will be annotated JSON instead of plain text");
+    // Add default values
+    this.getPropertyDefaultValues().put(ModuleImpl.PROPERTYKEY_NAME, "AtomicRangeSuffixTreeBuilder");
+    this.getPropertyDefaultValues().put(PROPERTYKEY_MAXLENGTH, "10");
+    
+    // Add module description
+    this.setDescription("Iterates over a raw and unsegmented string input, building a suffix tree from the data of limited range with each step. Keeps track of how often each node of the suffix tree gets triggered.");
+    
+    // Add description for properties
+    this.getPropertyDescriptions().put(PROPERTYKEY_MAXLENGTH,"Define the maximum length of any branch of the tree.");
+
+Adding this information is in fact mandatory because the discovery of a module's accepted properties is done through its list of property descriptions.
 
 ## I/O
 
