@@ -8,12 +8,17 @@ If you choose this way, you will have minimal work and only have to override the
 `public boolean process()` --- the part where the actual processing takes place.  
 `protected void applyProperties()` --- this is in fact only needed if your module has own properties that can be applied.
 
-Input and output of the modules are done through pipes that are capsuled into classes, namely [modularization.BytePipe](../blob/master/src/modularization/BytePipe.java) and [CharPipe](../blob/master/src/modularization/CharPipe.java). The former hosts both a `PipedInputStream` and `PipedOutputStream` (connected to each other), the latter `PipedReader` and `PipedWriter` respectively.
+Input and output of the modules are done through specifiable ports which can connect to other modules' ports using one of two types of pipes, namely [modules.BytePipe](../blob/master/src/modules/BytePipe.java) and [CharPipe](../blob/master/src/modules/CharPipe.java). The former hosts both a `PipedInputStream` and `PipedOutputStream` (connected to each other), the latter `PipedReader` and `PipedWriter` respectively.
 
-Each module has one input pipe and as many output pipes as needed. However you will have to define which I/O your module supports within the constructor by adding the respective classes to the internal lists, e.g.
+Each module has an arbitrary number of input and output ports, which have to be set up in the module's constructor, e.g.
 
-    this.getSupportedInputs().add(CharPipe.class);
-    this.getSupportedOutputs().add(CharPipe.class);
+    InputPort input = new InputPort("input", "Plain text character input.", this);
+    input.addSupportedPipe(CharPipe.class);
+    OutputPort output = new OutputPort("output", "Plain text character output.", this);
+    output.addSupportedPipe(CharPipe.class);
+    
+    super.addInputPort(input);
+    super.addOutputPort(output);
 
 Also in your constructor, you can add meta information about the module and its properties, e.g.
 
@@ -33,25 +38,25 @@ Adding this information is in fact mandatory because the discovery of a module's
 
 In the process method, you will need to read input data and write your results to output; here's how you can do it smoothly:
 ### Read
-You can either use the read(...) methods `this.getInputCharPipe()` and `this.getInputBytePipe()` provide, or you can access the Piped…--classes directly, like this for example (this parses a file array from the input using the Google gson library):
+You can either use the read(...) method `this.getInputPorts().get(String inputId)` provides, or you can access the Piped…--classes directly, like this for example (this parses a file array from the input using the Google gson library):
 
-    inputFileList = gson.fromJson(this.getInputCharPipe().getInput(), new File[0].getClass());
+    inputFileList = gson.fromJson(this.getInputPorts().get("input").getInputReader(), new File[0].getClass());
 
 ### Write
-Since there can be many output pipes attached, you will best use the `this.outputToAllCharPipes(String data)` or `this.outputToAllBytePipes(byte[] data)` method. It will write your data to all outputs in a performance-conscious manner.
+Since there can be many pipes attached to each output port (to serve multiple modules' input ports in one go), you will best use the `this.getOutputPorts().get(String outputId).outputToAllCharPipes(String data)` or `.outputToAllBytePipes(byte[] data)` method. It will write your data to all outputs in a performance-conscious manner.
 
 ## Examples
 
-For further reference, do have a look at [modularization.ExampleModule](../blob/master/src/modularization/ExampleModule.java) and the basic modules.
+For further reference, do have a look at [modules.basemodules.ExampleModule](../blob/master/src/modules/basemodules/ExampleModule.java) and the basic modules.
 
 ## Using modules
 
-Modules are meant to be connected via Pipes and started in parallel, so that the processed data trickles from module to module. Details follow below.
+Modules are meant to be connected by their I/O Ports and started in parallel, so that the processed data trickles from module to module. Details follow below.
 
 ### Parallelization
-The Module interface extends the interface [parallelization.CallbackProcess](../blob/master/src/parallelization/CallbackProcess.java) (see [[Parallelization|Parallelization]]), but all necessary methods are already implemented within [modularization.ModuleImpl](../blob/master/src/modularization/ModuleImpl.java) so you can use modules that extend that class in conjunction with a callback receiver without any additional work.
+The Module interface extends the interface [common.parallelization.CallbackProcess](../blob/master/src/common/parallelization/CallbackProcess.java) (see [[Parallelization|Parallelization]]), but all necessary methods are already implemented within [modules.ModuleImpl](../blob/master/src/modules/ModuleImpl.java) so you can use modules that extend that class in conjunction with a callback receiver without any additional work.
 
-### Module trees
-To facilitate the whole module-pipe-anothermodule business, the class [modularization.ModuleTree](../blob/master/src/modularization/ModuleTree.java) exists. It keeps track of an arbitrary number of modules that can be arranged in a tree-like structure, meaning one module has one input but as many outputs as needed that can connect to other modules inputs.
+### Module networks
+To facilitate the whole module-port-pipe-port-anothermodule business, the class [modules.ModuleNetwork](../blob/master/src/modules/ModuleNetwork.java) exists. It keeps track of an arbitrary number of modules that can be arranged in a network-like structure, meaning each module can connect any of its output ports to as many input ports as needed. The other way around this is restricted so that an input port can only connect to one output port, for obvious reasons. Also, please note that noone will stop you from connecting a module to itself or forming circles, but you shouldn't expect this to work in any useful way.
 
-Probably the best way to get an overview of how to handle module trees is to have a look at the class [modularization.ModuleTreeTest](../blob/master/test/modularization/ModuleTreeTest.java) -- it shows the basic usage of the `modularization.ModuleTree` class.
+Probably the best way to get an overview of how to handle module trees manually is to have a look at the class [modularization.ModuleTreeTest](../blob/master/test/modularization/ModuleTreeTest.java) -- it shows the basic usage of the `modularization.ModuleTree` class. For all other purposes it might be best to rely on the existing [base.workbench.ModuleWorkbenchGui](../blob/master/src/base/workbench/ModuleWorkbenchGui.java) or [base.workbench.ModuleBatchRunner](../blob/master/src/base/workbench/ModuleBatchRunner.java) programs for module organisation and execution.
