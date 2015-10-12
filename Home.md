@@ -10,8 +10,8 @@ Same as with commenting, verbosity is key in choosing a name for a variable or m
 
 ### Navigating the code & understanding the workflow
 The several components are organized in packages:
-- [base](../../tree/master/src/main/java/base): GUI and CLI applications.
-- [common](../../tree/master/src/main/java/common): Components providing general functionality to various classes.
+- [base](../tree/master/src/main/java/base): GUI and CLI applications.
+- [common](../tree/master/src/main/java/common): Components providing general functionality to various classes.
 - [modules](../../tree/master/src/main/java/modules): Modules that process data in various ways (mostly for being used by the [workbench](../../tree/master/src/main/java/base/workbench) apps).
 
 Furthermore, the project contains the following folders:
