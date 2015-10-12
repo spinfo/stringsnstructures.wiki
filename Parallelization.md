@@ -2,20 +2,20 @@
 
 ## Basics
 
-Parallelization is needed where performance is an issue and for good measure we should heavily rely on it for all our processing components. To facilitate the whole act of creating concurrent threads, keeping track of them and effective process communication, there now is a very simple framework within the package [parallelization](../tree/master/src/parallelization) that you can use to easily gain the advantage of multithreading without great hassle.
+Parallelization is needed where performance is an issue and for good measure we should heavily rely on it for all our processing components. To facilitate the whole act of creating concurrent threads, keeping track of them and effective process communication, there now is a very simple framework within the package [parallelization](../tree/master/src/main/java/common/parallelization) that you can use to easily gain the advantage of multithreading without great hassle.
 
 The framework consists of two interfaces and two abstract classes:
 
-* [parallelization.CallbackProcess](../blob/master/src/parallelization/CallbackProcess.java) : The interface for processes that communicate with a CallbackReceiver (see below) and otherwise run independently from the main thread.
-* [parallelization.CallbackReceiver](../blob/master/src/parallelization/CallbackReceiver.java) : The interface for classes that manage running processes and receive their results and exceptions.
-* [parallelization.CallbackReceiverImpl](../blob/master/src/parallelization/CallbackReceiverImpl.java) : Abstract class that implements the above interface. If you want the most convenient way to use this framework, just make your own class a child of this one.
-* [parallelization.Action](../blob/master/src/parallelization/Action.java) : Abstract class that contains an action to conduct upon process callback.
+* [common.parallelization.CallbackProcess](../blob/master/src/main/java/common/parallelization/CallbackProcess.java) : The interface for processes that communicate with a CallbackReceiver (see below) and otherwise run independently from the main thread.
+* [common.parallelization.CallbackReceiver](../blob/master/src/main/java/common/parallelization/CallbackReceiver.java) : The interface for classes that manage running processes and receive their results and exceptions.
+* [common.parallelization.CallbackReceiverImpl](../blob/master/src/main/java/common/parallelization/CallbackReceiverImpl.java) : Abstract class that implements the above interface. If you want the most convenient way to use this framework, just make your own class a child of this one.
+* [parallelization.Action](../blob/master/src/main/java/common/parallelization/Action.java) : Abstract class that contains an action to conduct upon process callback.
 
 ## Example
 
-Let's say you have a controller object that wants to spawn a process object as independent thread. Firstly, you would then make the controller object a child of `parallelization.CallbackReceiverImpl`:
+Let's say you have a controller object that wants to spawn a process object as independent thread. Firstly, you would then make the controller object a child of `common.parallelization.CallbackReceiverImpl`:
 
-	class ExampleCallbackReceiver extends parallelization.CallbackReceiverImpl {
+	class ExampleCallbackReceiver extends CallbackReceiverImpl {
 	  public static void main(String[] args){
 	    ExampleCallbackReceiver controller = new ExampleCallbackReceiver();
 	    controller.start();
@@ -26,7 +26,7 @@ Let's say you have a controller object that wants to spawn a process object as i
 	  }
 	}
 
-After that there is the process object that needs to implement `parallelization.CallbackProcess` (which is itself a descendant of `java.lang.Runnable`):
+After that there is the process object that needs to implement `common.parallelization.CallbackProcess` (which is itself a descendant of `java.lang.Runnable`):
 
 	public class ExampleCallbackProcess implements CallbackProcess {
 		
@@ -115,4 +115,4 @@ Back to the controlling object ExampleCallbackReceiver you can now instantiate t
 		process2Thread.start();
 	}
 
-These examples are also present in the source code within the package `parallelization`. If your controlling object already is the child of another class you can also just use the `parallelization.CallbackReceiver` interface and implement the methods yourself.
+These examples are also present in the source code within the package `common.parallelization`. If your controlling object already is the child of another class you can also just use the `common.parallelization.CallbackReceiver` interface and implement the methods yourself.
