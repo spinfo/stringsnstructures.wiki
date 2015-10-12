@@ -10,16 +10,18 @@ Same as with commenting, verbosity is key in choosing a name for a variable or m
 
 ### Navigating the code & understanding the workflow
 The several components are organized in packages:
-- [preprocess](../../tree/master/src/preprocess): module for preparing the data, see [[Preprocessing]]
-- [keyWordInPhrase](../../tree/master/src/keyWordInPhrase): [[KWIP]] module
-- [suffixTree](../../tree/master/src/suffixTree): all classes that are needed to construct a [[Suffix Tree|SuffixTree]]
-- [suffixTreeClustering](../../tree/master/src/suffixTreeClustering): module that clusters data encoded in the suffix tree, see [[Clustering]]
-- [util](../../tree/master/src/util): utility/helper classes
+- [base](../../tree/master/src/main/java/base): GUI and CLI applications.
+- [common](../../tree/master/src/main/java/common): Components providing general functionality to various classes.
+- [modules](../../tree/master/src/main/java/modules): Modules that process data in various ways (mostly for being used by the [workbench](../../tree/master/src/main/java/base/workbench) apps).
 
 Furthermore, the project contains the following folders:
+- [preprocess](../../tree/master/src/main/java/modules/preprocess): module for preparing the data, see [[Preprocessing]]
+- [keyWordInPhrase](../../tree/master/src/main/java/modules/keyWordInPhrase): [[KWIP]] module
+- [suffixTree](../../tree/master/src/main/java/modules/suffixTree): all classes that are needed to construct a [[Suffix Tree|SuffixTree]]
+- [suffixTreeClustering](../../tree/master/src/main/java/modules/suffixTreeClustering): module that clusters data encoded in the suffix tree, see [[Clustering]]
 - [config](../../tree/master/config): configuration files for the Logger ([logger.properties](../../tree/master/config/logger.properties)) and info about the text to be processed ([textinfo.properties](../../tree/master/config/textinfo.properties))
 - [data](../../tree/master/data): contains the texts to be processed
-- [test](../../tree/master/test): for JUnit test classes
+- [test](../../tree/master/src/test): for JUnit test classes
 
 ### Coding help & how-tos
 
