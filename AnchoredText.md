@@ -4,9 +4,8 @@ This is a representation of a text segment, that preserves the information of th
 
 For example, in the sentences:
 
-1) "Peter reads a red book"
-
-2) "Peter read a newspaper"
+> 1) Peter reads a red book
+> 2) Peter read a newspaper
 
 segments of Anchored Text could be:
 
