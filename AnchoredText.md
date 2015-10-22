@@ -9,21 +9,21 @@ For example, in the sentences:
 
 segments of Anchored Text could be:
 
-`
+```
 Peter reads
 	1, 0, 10
 Peter read
 	1, 0, 9
 	2, 0, 9
-`
+```
 
 where 1/2 are the sentence numbers and 0 and 9/10 are start and beginning indices of the segments in that sentences.
 
 The corresponding output format then would:
 
-`
+```
 String
 [Tabstop]Int, Int, Int
-`
+```
 
 where the seconde line starting with a tab appears at least once and possibly more often.
