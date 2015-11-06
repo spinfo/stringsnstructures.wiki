@@ -6,7 +6,6 @@
   - [[Preprocessing|Preprocessing]]
   - [[KWIP|KWIP]]
   - [[Suffix Tree|SuffixTree]]
-  - [[Anchored Text|AnchoredText]]
   - [[Clustering|Clustering]]
 - [[Workflow Example|Example]]
 - [[Data|Data]]
