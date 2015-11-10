@@ -42,8 +42,16 @@ You can either use the read(...) method `this.getInputPorts().get(String inputId
 
     inputFileList = gson.fromJson(this.getInputPorts().get("input").getInputReader(), new File[0].getClass());
 
+Another handy way of using the input reader is to wrap around a Scanner object, which can read segments specified by delimiters:
+
+    Scanner inputScanner = new Scanner(this.getInputPorts().get("input").getInputReader()).useDelimiter("\\s+");
+    if (inputScanner.hasNext()){
+        // Determine next segment
+        String inputSegment = inputScanner.next();
+    }
+
 ### Write
-Since there can be many pipes attached to each output port (to serve multiple modules' input ports in one go), you will best use the `this.getOutputPorts().get(String outputId).outputToAllCharPipes(String data)` or `.outputToAllBytePipes(byte[] data)` method. It will write your data to all outputs in a performance-conscious manner.
+Since there can be many pipes attached to each output port (to serve multiple modules' input ports in one go), you will best use the `this.getOutputPorts().get(String outputId).outputToAllCharPipes(String data)` or `.outputToAllBytePipes(byte[] data)` method. It will write your data to all connected pipes in a performance-conscious manner.
 
 ## Examples
 
@@ -60,3 +68,19 @@ The Module interface extends the interface [common.parallelization.CallbackProce
 To facilitate the whole module-port-pipe-port-anothermodule business, the class [modules.ModuleNetwork](../blob/master/src/main/java/modules/ModuleNetwork.java) exists. It keeps track of an arbitrary number of modules that can be arranged in a network-like structure, meaning each module can connect any of its output ports to as many input ports as needed. The other way around this is restricted so that an input port can only connect to one output port, for obvious reasons. Also, please note that noone will stop you from connecting a module to itself or forming circles, but you shouldn't expect this to work in any useful way.
 
 Probably the best way to get an overview of how to handle module trees manually is to have a look at the class [modularization.ModuleTreeTest](../blob/master/main/java/modularization/ModuleNetworkTest.java) -- it shows the basic usage of the `modules.ModuleNetwork` class. For all other purposes it might be best to rely on the existing [base.workbench.ModuleWorkbenchGui](../blob/master/src/main/java/base/workbench/ModuleWorkbenchGui.java) or [base.workbench.ModuleBatchRunner](../blob/master/src/main/java/base/workbench/ModuleBatchRunner.java) programs for module organisation and execution.
+
+## Making a module available on the workbench app
+
+If you got your module ready, you will have to make it known within the controller at [base.workbench.ModuleWorkbenchController](../blob/master/src/main/java/base/workbench/ModuleWorkbenchController.java). There you can instantiate and append it to the internal list that organizes the modules available to the user.
+
+You will find two comment lines in that file that say _INSTANTIATE MODULES BELOW_ and _ADD MODULE INSTANCES TO LIST BELOW_ which mark the correct place to do just that. An instantiation could look like this:
+
+    // Reverser module
+    Properties reverserModuleProperties = new Properties();
+    ReverserModule reverserModule  = new ReverserModule(moduleNetwork, reverserModuleProperties);
+    reverserModuleProperties.setProperty(ModuleImpl.PROPERTYKEY_NAME, reverserModule.getPropertyDefaultValues().get(ModuleImpl.PROPERTYKEY_NAME));
+    reverserModule.applyProperties();
+
+Lastly, adding the newly instantiated module to the list of the ones made available to the user is quite trivial:
+
+    availableModules.put(reverserModule.getName(), reverserModule);
