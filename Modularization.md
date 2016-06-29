@@ -55,7 +55,7 @@ Since there can be many pipes attached to each output port (to serve multiple mo
 
 ## Examples
 
-For further reference, do have a look at [modules.basemodules.ExampleModule](../blob/master/src/main/java/modules/basemodules/ExampleModule.java) and the basic modules.
+For further reference, do have a look at [modules.examples](../blob/master/src/main/java/modules/examples) and the basic modules.
 
 ## Using modules
 
